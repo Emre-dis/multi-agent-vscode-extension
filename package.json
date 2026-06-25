@@ -1,0 +1,78 @@
+{
+  "name": "swarm-ide",
+  "displayName": "Swarm IDE",
+  "description": "Multi-agent AI coding assistant for VS Code",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:hive.openSwarm",
+    "onView:hive.sidebar"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "hive",
+          "title": "Swarm IDE",
+          "icon": "media/swarm.svg"
+        }
+      ]
+    },
+    "views": {
+      "hive": [
+        {
+          "id": "hive.sidebar",
+          "name": "Swarm IDE"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "hive.openSwarm",
+        "title": "Swarm IDE: Aç",
+        "icon": "$(robot)"
+      },
+      {
+        "command": "hive.openAgent",
+        "title": "Swarm IDE: Agent Aç"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "hive.openSwarm",
+          "when": "view == hive.sidebar",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Swarm IDE",
+      "properties": {
+        "hive.pythonPath": {
+          "type": "string",
+          "default": "",
+          "description": "Python executable used to run the backend bridge. Leave empty to use python on Windows or python3 on Linux/macOS from PATH."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "esbuild ./src/extension.ts --bundle --platform=node --external:vscode --outfile=./dist/extension.js",
+    "watch": "npm run compile -- --watch"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.2"
+  }
+}

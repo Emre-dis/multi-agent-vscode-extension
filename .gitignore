@@ -1,0 +1,33 @@
+node_modules/
+dist/
+out/
+.vscode/
+!.vscode/extensions.json
+.env
+.env.*
+*.vsix
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Python runtime and cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Backend runtime state
+backend/antigravity-swarm/.venv/
+backend/antigravity-swarm/.swarm/
+backend/antigravity-swarm/logs/
+backend/antigravity-swarm/**/logs/
+
+# OS/editor files
+.DS_Store
+Thumbs.db

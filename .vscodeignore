@@ -1,0 +1,13 @@
+src/**
+tsconfig.json
+.gitignore
+.vscode/**
+node_modules/.cache/**
+node_modules/**
+backend/antigravity-swarm/.venv/**
+backend/antigravity-swarm/.swarm/**
+backend/antigravity-swarm/logs/**
+**/__pycache__/**
+**/*.pyc
+*.vsix
+*.log
